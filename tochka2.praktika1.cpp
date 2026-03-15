@@ -7,39 +7,96 @@
 
 int main()
 {
+ 
+ 
+	//Данная программа сдвигает каждое число в массиве на N разрядов влево (действие 1) и сдвигает обратно вправо (действие 2).
+	//Погрешность: при N =(24 + 32k;32 + 32k), где k - целые положительные числа, при выполнении действия 2 числа выводятся неправильно.
+	//Это связано с переполнением для типа int.
+	//С каждого N = 32k, где k - целые положительные числа, сдвиг обнуляется: при действии 1 при N = 0 и N = 32 будет выведена одна и та же строка.
+ 
+ 
 	setlocale(LC_ALL, "");
-	int array[10];
+	int array[10]{1, 2, 3, 5, 7, 123, 56, 9, 12, 0};
 	int N, p;
 
-	for (int i = 0; i < 10; ++i) {
-		printf("Введите переменную в масиве: \n%i :=  ", i);
-		scanf_s("%i", &array[i]);
-	}
-
-	for (int i = 0; i < 10; ++i) printf("%i,", array[i]);
+	for (int i = 0; i < 10; ++i) printf("%i ", array[i]);
 
 	printf("\n===============================\n");
 
-	printf("Напишите число сдвига: \n N = ");
+	printf("Напишите число сдвига (N >= 0): \n N = ");
 	scanf_s("%i", &N);
+	if (N < 0) {
+		printf("Ошибка ввода переменной N; N>=0.");
+	}
+	else if (N % 32 > 24) printf("Ошибка! В массиве возможна потеря данных.");
 	printf("\n===============================\n");
 
 	for (int i = 0; i < 10; ++i) array[i] = array[i] << N;
-	for (int i = 0; i < 10; ++i) printf("%i",array[i]);
+	for (int i = 0; i < 10; ++i) printf("%i ",array[i]);
 
-	printf("теперь обратно: \n ===============================\n");
+	printf("\nТеперь обратно: \n ===============================\n");
 
-	for (int i = 1; i < 10; ++i) array[i] = array[i] >> N;
-	for (int i = 0; i < 10; ++i) printf("%i,", array[i]);
+	for (int i = 0; i < 10; ++i) array[i] = array[i] >> N;
+	for (int i = 0; i < 10; ++i) printf("%i ", array[i]);
+	return 0;
 }
-int main() {
-	int N;
-	char str[10];
 
-	for (int i = 0; i < 10; ++i) {
-		printf("Введите переменную в масиве: \n%i :=  ", i);
-		scanf_s("%i", &str[i]);
+
+//Вариант 15.
+//Дана строка.Удалить слова со M по N
+
+
+#include <iostream>
+
+
+int main() { 
+
+
+	//Программа по удалению слов с M по N.
+	//Подразумевается, что M <= N.
+
+
+	setlocale(LC_ALL, "");
+	int N, M;
+	const char str[125] = "Лишь тот достоин жизни и свободы, кто каждый день за них идёт на бой. ";
+
+	printf("\n===============================\n");
+
+	char words[14][20];
+	int word_in_str = 0;
+	int i{ 0 }, abc{ 0 };
+	while (str[i] != '\0') {
+		if (str[i] != ' ') {
+			words[word_in_str][abc] = str[i];
+			abc++;
+		}
+		else  {
+			words[word_in_str][abc] = '\0';
+			word_in_str++;
+			abc = 0;
+		}
+		i++;
 	}
-	for (int i = 0; i < 10; ++i) printf("%i,", str[i]);
+	for (i = 0; i < word_in_str; i++) {
+		std::cout << i + 1 << ". " << words[i] << std::endl;
+	}
+	printf("\n===============================\n");
 
+	printf("С какого слова удалять? [1; 14]: \n M := ");
+	scanf_s("%i", &M);
+
+	std::cout << "\nДо какого включительно? [1; 14]: \n N := ";
+	std::cin >> N;
+
+	if (N < 1 || N > 15 || M < 1 || M > 15) {
+		std::cout << "\nПривышен лимит";
+		return 0;
+	}
+	N--;
+	M--;
+	printf("\n===============================\n");
+	for (i = 0; i < word_in_str; i++) {
+		if (i >= M && i <= N) continue;
+		else std::cout << words[i] << " ";
+	}
 }
